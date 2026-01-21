@@ -1,0 +1,63 @@
+# Challenges I Faced During SecureKit Development
+
+Building **SecureKit** was a learning experience, and I ran into a few tricky challenges along the way. Here’s a breakdown of the main ones and how I tackled them.
+
+---
+
+## 1. DNS (Domain Name System)
+
+**What went wrong:**  
+At first, my domain wasn’t pointing correctly to the servers. Subdomains didn’t work, and sometimes the app was completely unreachable. DNS configuration felt like a black box at first TTL (waiting time ).  
+**What I learned:**  
+- Always double-check A and CNAME records.  
+- Tools like `dig` or `nslookup` are lifesavers to verify DNS propagation.  
+- Automating SSL certificate renewal prevents downtime and headaches.
+- most Important TTL (time to Live)
+- DNS cache
+---
+
+## 2. SSL / HTTPS Communication
+
+**The problem:**  
+Switching from HTTP to HTTPS caused a few surprises. Some API calls from the frontend kept failing, and I ran into mixed content errors in the browser.  
+
+**How I solved it:**  
+- Ensured both frontend and backend were served over HTTPS.  
+- Set up automatic certificate renewals (Let’s Encrypt helped a lot).  
+- Redirected HTTP traffic to HTTPS to avoid confusing users.  
+
+**Lesson:**  
+Never underestimate the importance of secure communication. It’s one of those things that seems simple until it breaks everything.
+
+---
+
+## 3. CORS (Cross-Origin Resource Sharing)
+
+**The issue:**  
+During development, the frontend and backend ran on different ports or domains, and the browser kept blocking requests. It was frustrating at first because the API worked, but the browser refused to let me see the responses.  
+
+
+
+## 4. AWS Cost Management
+
+**The problem:**
+AWS can be sneaky with costs. A few unused S3 buckets or always-on EC2 instances can really pile up the bill. I realized that without monitoring, expenses can get out of hand.
+
+**What I did:**
+
+* Used **AWS Cost Explorer** and set budget alerts.
+* Deleted unused resources regularly.
+* Optimized S3 storage classes (Standard → Infrequent Access → Glacier).
+* Switched some workloads to serverless/on-demand where possible.
+
+**Takeaway:**
+Cloud services are powerful, but you need to watch your usage and cost, otherwise small things can quickly become expensive.
+
+---
+
+## Summary
+
+These challenges taught me a lot about **DNS setup, secure communication, browser policies, and cloud cost management**. Fixing them wasn’t always easy, but each problem made me a better developer—and made SecureKit more robust in the process.
+
+```
+Great powers come with great resposibility
