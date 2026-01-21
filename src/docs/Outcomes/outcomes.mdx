@@ -1,0 +1,52 @@
+# Outcomes
+
+Building SecureKit with client-side encryption changed how we thought about storage and trust.
+
+Instead of trying to “protect” sensitive data after it reaches the backend, SecureKit prevents the backend from ever seeing it in the first place. That single design choice shaped everything else.
+
+## Real Zero-Knowledge by Design
+
+Encryption keys are created in the browser, used once, and discarded.
+
+- Keys never touch the database
+- Keys never hit the network
+- There is nothing to leak, steal, or misuse on the server side
+
+Even if someone gained full access to our infrastructure, the files would still be unreadable.
+
+## Smaller Backend, Fewer Risks
+
+Because the backend never handles plaintext files or encryption keys:
+
+- There’s no sensitive data to accidentally log
+- No secrets sitting in memory on the server
+- No privileged access that could be abused internally
+
+This significantly reduces the impact of bugs, misconfigurations, or breaches.
+
+## Strong Security Without Complexity for Users
+
+Under the hood, SecureKit uses proven cryptography:
+
+- A password-based key derivation function to create encryption keys
+- AES-256-GCM to encrypt files and verify integrity
+
+From the user’s perspective, though, nothing feels complicated. They upload and download files like normal — the security just happens automatically.
+
+## Easier Compliance and Better Privacy
+
+Since SecureKit never has access to user data:
+
+- We collect less sensitive information overall
+- The risk around storing files is much lower
+- Privacy guarantees are enforced by the system, not by policy
+
+This makes SecureKit easier to reason about from a compliance and privacy standpoint.
+
+## Built to Scale Without Breaking Security
+
+Encrypted files live in object storage. Metadata lives in a database. Keys live nowhere.
+
+That separation keeps the system simple, scalable, and secure — even as usage grows.
+
+Most importantly, it keeps trust where it belongs: with the user.

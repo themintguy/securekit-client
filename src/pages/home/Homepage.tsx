@@ -43,16 +43,14 @@ const Homepage = () => {
         <div className="relative min-h-screen flex flex-col items-center justify-center bg-bg-main overflow-hidden text-text-primary px-4 py-12 pt-32">
             <Navbar />
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:32px_32px]" />
-
-
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-size-[32px_32px]" />
             <motion.div
-                className="absolute top-0 -left-20 w-[32rem] h-[32rem] bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"
+                className="absolute top-0 -left-20 w-lg h-128 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"
                 animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 12, repeat: Infinity }}
             />
             <motion.div
-                className="absolute bottom-0 -right-20 w-[32rem] h-[32rem] bg-green-500/20 rounded-full blur-3xl pointer-events-none"
+                className="absolute bottom-0 -right-20 w-lg h-128 bg-green-500/20 rounded-full blur-3xl pointer-events-none"
                 animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 15, repeat: Infinity }}
             />
@@ -80,18 +78,18 @@ const Homepage = () => {
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-black font-bold text-lg shadow-lg shadow-emerald-400/20 transition-all hover:bg-emerald-300"
+                                className="px-8 py-3 rounded-xl bg-linear-to-r from-emerald-400 to-green-500 text-black font-bold text-lg shadow-lg shadow-emerald-400/20 transition-all hover:bg-emerald-300"
                             >
                                 Access Vault
                             </motion.button>
                         </Link>
-                        <Link to="/signup">
+                        <Link to="/casestudy">
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 className="px-8 py-3 rounded-xl border border-emerald-400/30 text-emerald-400 font-semibold text-lg hover:bg-emerald-400/10 transition-all backdrop-blur-sm"
                             >
-                                Create Account
+                                Case Study
                             </motion.button>
                         </Link>
                     </div>
